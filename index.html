@@ -1,865 +1,776 @@
-<section class="hb-faq">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>히즈빈스 FAQ</title>
+</head>
+<body style="margin:0;">
+<section class="hbf">
   <style>
-    .hb-faq {
-      --hb-green: #1c4629;
-      --hb-green-light: #2f6b3f;
-      --hb-mint: #edf5ef;
-      --hb-text: #18251c;
-      --hb-muted: #68746b;
-      --hb-line: rgba(28, 70, 41, 0.16);
-      --hb-white: #ffffff;
+    .hbf {
+      --hbf-green: #079b2d;
+      --hbf-green-dark: #087725;
+      --hbf-lime: #c9e51b;
+      --hbf-black: #2b2b2b;
+      --hbf-gray: #6f746f;
+      --hbf-line: #e7ebe7;
+      --hbf-soft: #f5faf5;
+      --hbf-white: #ffffff;
 
       width: 100%;
-      padding: 80px 24px 100px;
+      overflow: hidden;
       box-sizing: border-box;
+      padding: 0 24px 112px;
       background: #ffffff;
-      color: var(--hb-text);
-
+      color: var(--hbf-black);
       font-family:
         Pretendard,
+        "Noto Sans KR",
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
         sans-serif;
+      word-break: keep-all;
     }
 
-    .hb-faq,
-    .hb-faq * {
+    .hbf,
+    .hbf * {
       box-sizing: border-box;
     }
 
-    .hb-faq-wrap {
+    .hbf button,
+    .hbf a {
+      font: inherit;
+    }
+
+    .hbf-wrap {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    /* FAQ 전체 레이아웃 */
-    .hb-faq-main {
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 64px;
-      align-items: start;
-    }
 
-    /* 왼쪽 카테고리 메뉴 */
-    .hb-faq-side {
+    /* =========================================================
+       1. CATEGORY NAV
+    ========================================================= */
+    .hbf-tabs-wrap {
+      margin-top: 0;
       position: sticky;
-      top: 96px;
-      padding: 24px;
-      border: 1px solid var(--hb-line);
-      border-radius: 24px;
-      background: var(--hb-white);
+      z-index: 20;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hbf-line);
     }
 
-    .hb-faq-side-title {
-      display: block;
-      margin-bottom: 16px;
-      color: var(--hb-green);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .hb-faq-side a {
+    .hbf-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 0;
-      border-top: 1px solid rgba(28, 70, 41, 0.1);
-      color: var(--hb-muted);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.03em;
+      justify-content: center;
+      gap: 38px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+
+    .hbf-tab {
+      position: relative;
+      flex: 0 0 auto;
+      padding: 24px 2px 21px;
+      color: #8a8e8a;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -0.035em;
       text-decoration: none;
-      transition:
-        color 0.2s ease,
-        padding-left 0.2s ease;
+      transition: color 0.2s ease;
     }
 
-    .hb-faq-side a::after {
-      content: "→";
-      color: rgba(28, 70, 41, 0.38);
-      font-size: 14px;
-      transition: transform 0.2s ease;
+    .hbf-tab::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 3px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(
+        90deg,
+        var(--hbf-green),
+        var(--hbf-lime)
+      );
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
     }
 
-    .hb-faq-side a:hover {
-      padding-left: 6px;
-      color: var(--hb-green);
+    .hbf-tab:hover,
+    .hbf-tab.is-active {
+      color: var(--hbf-green-dark);
     }
 
-    .hb-faq-side a:hover::after {
-      transform: translateX(3px);
-      color: var(--hb-green);
+    .hbf-tab.is-active::after {
+      transform: scaleX(1);
     }
 
-    /* FAQ 카테고리 섹션 */
-    .hb-faq-section {
-      margin-bottom: 76px;
-      scroll-margin-top: 110px;
+    /* =========================================================
+       2. FAQ SECTIONS
+    ========================================================= */
+    .hbf-content {
+      padding-top: 22px;
     }
 
-    .hb-faq-section:last-of-type {
-      margin-bottom: 48px;
+    .hbf-section {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 58px;
+      padding: 88px 0;
+      border-bottom: 1px solid var(--hbf-line);
+      scroll-margin-top: 74px;
     }
 
-    .hb-section-kicker {
+    .hbf-section-heading {
+      position: sticky;
+      top: 104px;
+      align-self: start;
+    }
+
+    .hbf-number {
+      display: block;
       margin-bottom: 10px;
-      color: var(--hb-green-light);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      color: var(--hbf-lime);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
     }
 
-    .hb-faq-section h2 {
-      margin: 0 0 24px;
-      color: var(--hb-text);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.055em;
+    .hbf-section-heading h2 {
+      margin: 0;
+      color: var(--hbf-black);
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.06em;
     }
 
-    /* 아코디언 */
-    .hb-accordion {
-      border-top: 1px solid var(--hb-line);
+    .hbf-section-heading p {
+      margin: 15px 0 0;
+      color: #929692;
+      font-size: 14px;
+      line-height: 1.65;
+      letter-spacing: -0.025em;
     }
 
-    .hb-item {
-      border-bottom: 1px solid var(--hb-line);
+    .hbf-list {
+      border-top: 2px solid var(--hbf-black);
     }
 
-    .hb-question {
-      display: flex;
+    .hbf-item {
+      border-bottom: 1px solid var(--hbf-line);
+    }
+
+    .hbf-question {
       width: 100%;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 28px 0;
+      gap: 28px;
+      padding: 30px 0;
       border: 0;
+      outline: 0;
       background: transparent;
-      color: var(--hb-text);
-      font: inherit;
+      color: var(--hbf-black);
       text-align: left;
       cursor: pointer;
     }
 
-    .hb-question-text {
-      font-size: 20px;
-      font-weight: 750;
+    .hbf-question-text {
+      font-size: 21px;
+      font-weight: 800;
       line-height: 1.5;
       letter-spacing: -0.045em;
     }
 
-    .hb-plus {
-      display: inline-flex;
-      flex: 0 0 36px;
-      width: 36px;
-      height: 36px;
-      align-items: center;
-      justify-content: center;
+    .hbf-icon {
+      position: relative;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--hb-mint);
-      color: var(--hb-green);
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1;
+      background: #f0f6f1;
       transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        color 0.25s ease;
+        background 0.22s ease,
+        transform 0.22s ease;
     }
 
-    .hb-item.is-open .hb-plus {
-      transform: rotate(45deg);
-      background: var(--hb-green);
-      color: #ffffff;
+    .hbf-icon::before,
+    .hbf-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--hbf-green);
+      transform: translate(-50%, -50%);
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
-    .hb-answer {
+    .hbf-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .hbf-item.is-open .hbf-question {
+      color: var(--hbf-green-dark);
+    }
+
+    .hbf-item.is-open .hbf-icon {
+      background: linear-gradient(
+        135deg,
+        var(--hbf-green) 0%,
+        var(--hbf-lime) 100%
+      );
+      transform: rotate(180deg);
+    }
+
+    .hbf-item.is-open .hbf-icon::before,
+    .hbf-item.is-open .hbf-icon::after {
+      background: #ffffff;
+    }
+
+    .hbf-item.is-open .hbf-icon::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .hbf-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.28s ease;
+      transition: max-height 0.3s ease;
     }
 
-    .hb-answer-inner {
-      max-width: 800px;
-      padding: 0 60px 30px 0;
-      color: var(--hb-muted);
+    .hbf-answer-inner {
+      margin: 0 0 28px;
+      padding: 24px 28px 24px 30px;
+      border-left: 4px solid var(--hbf-green);
+      border-radius: 0 18px 18px 0;
+      background:
+        radial-gradient(
+          circle at 100% 0%,
+          rgba(201, 229, 27, 0.16),
+          transparent 32%
+        ),
+        var(--hbf-soft);
+      color: #626762;
       font-size: 17px;
-      font-weight: 400;
-      line-height: 1.85;
-      letter-spacing: -0.03em;
+      font-weight: 500;
+      line-height: 1.82;
+      letter-spacing: -0.032em;
     }
 
-    .hb-answer-inner ul {
-      margin: 14px 0 0;
+    .hbf-answer-inner strong {
+      color: var(--hbf-green-dark);
+      font-weight: 800;
+    }
+
+    .hbf-answer-inner ul {
+      margin: 12px 0 0;
       padding-left: 20px;
     }
 
-    .hb-answer-inner li {
-      margin: 7px 0;
+    .hbf-answer-inner li {
+      margin: 6px 0;
     }
 
-    /* 하단 상담 영역 */
-    .hb-bottom-cta {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 32px;
-      align-items: center;
-      margin-top: 20px;
-      padding: 44px;
-      overflow: hidden;
-      border-radius: 30px;
-      background: var(--hb-green);
-      color: #ffffff;
-    }
 
-    .hb-bottom-cta::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      bottom: -130px;
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-    }
+    /* =========================================================
+       3. RESPONSIVE
+    ========================================================= */
+    @media (max-width: 980px) {
 
-    .hb-bottom-cta-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hb-bottom-cta h2 {
-      margin: 0 0 12px;
-      color: #ffffff;
-      font-size: clamp(27px, 4vw, 40px);
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.055em;
-    }
-
-    .hb-bottom-cta p {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 16px;
-      line-height: 1.75;
-      letter-spacing: -0.025em;
-    }
-
-    .hb-bottom-cta a {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      min-height: 54px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 25px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: var(--hb-green);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      text-decoration: none;
-      white-space: nowrap;
-      transition:
-        transform 0.2s ease,
-        background 0.2s ease;
-    }
-
-    .hb-bottom-cta a:hover {
-      transform: translateY(-2px);
-      background: var(--hb-mint);
-    }
-
-    /* 태블릿 및 모바일 */
-    @media (max-width: 900px) {
-      .hb-faq {
-        padding: 56px 20px 80px;
-      }
-
-      .hb-faq-main {
-        grid-template-columns: 1fr;
-        gap: 44px;
-      }
-
-      .hb-faq-side {
-        position: relative;
-        top: auto;
-        display: flex;
-        gap: 8px;
-        padding: 10px;
+      .hbf-tabs {
+        justify-content: flex-start;
+        gap: 28px;
         overflow-x: auto;
-        border-radius: 18px;
+        padding: 0 20px;
         scrollbar-width: none;
       }
 
-      .hb-faq-side::-webkit-scrollbar {
+      .hbf-tabs::-webkit-scrollbar {
         display: none;
       }
 
-      .hb-faq-side-title {
-        display: none;
+      .hbf-section {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 38px;
       }
 
-      .hb-faq-side a {
-        flex: 0 0 auto;
-        padding: 11px 15px;
-        border: 0;
-        border-radius: 999px;
-        background: var(--hb-mint);
-        color: var(--hb-green);
-        font-size: 14px;
-      }
-
-      .hb-faq-side a::after {
-        display: none;
-      }
-
-      .hb-faq-side a:hover {
-        padding-left: 15px;
-      }
-
-      .hb-faq-section {
-        margin-bottom: 58px;
-      }
-
-      .hb-question {
-        padding: 23px 0;
-      }
-
-      .hb-question-text {
-        font-size: 18px;
-      }
-
-      .hb-answer-inner {
-        padding-right: 0;
-        font-size: 16px;
-      }
-
-      .hb-bottom-cta {
-        grid-template-columns: 1fr;
-        padding: 32px;
-      }
-
-      .hb-bottom-cta a {
-        width: 100%;
+      .hbf-section-heading h2 {
+        font-size: 27px;
       }
     }
 
-    @media (max-width: 480px) {
-      .hb-faq {
-        padding: 40px 18px 64px;
+    @media (max-width: 760px) {
+      .hbf {
+        padding: 0 20px 78px;
       }
 
-      .hb-faq-main {
-        gap: 36px;
+      .hbf-tabs-wrap {
+        margin-right: -20px;
+        margin-left: -20px;
       }
 
-      .hb-faq-section h2 {
-        font-size: 29px;
+      .hbf-tab {
+        padding-top: 20px;
+        padding-bottom: 18px;
+        font-size: 14px;
       }
 
-      .hb-question {
-        gap: 16px;
+      .hbf-section {
+        display: block;
+        padding: 64px 0;
       }
 
-      .hb-question-text {
+      .hbf-section-heading {
+        position: relative;
+        top: auto;
+        margin-bottom: 30px;
+      }
+
+      .hbf-section-heading p {
+        display: none;
+      }
+
+      .hbf-section-heading h2 {
+        font-size: 30px;
+      }
+
+      .hbf-question {
+        gap: 18px;
+        padding: 24px 0;
+      }
+
+      .hbf-question-text {
+        font-size: 18px;
+      }
+
+      .hbf-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+      }
+
+      .hbf-answer-inner {
+        padding: 20px 20px 20px 22px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hbf {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .hbf-tabs-wrap {
+        margin-right: -18px;
+        margin-left: -18px;
+      }
+
+      .hbf-tabs {
+        gap: 22px;
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .hbf-section {
+        padding: 54px 0;
+      }
+
+      .hbf-section-heading h2 {
+        font-size: 28px;
+      }
+
+      .hbf-question-text {
         font-size: 17px;
       }
+    }
 
-      .hb-plus {
-        flex-basis: 32px;
-        width: 32px;
-        height: 32px;
-        font-size: 20px;
-      }
-
-      .hb-bottom-cta {
-        padding: 28px 24px;
-        border-radius: 24px;
+    @media (prefers-reduced-motion: reduce) {
+      .hbf *,
+      .hbf *::before,
+      .hbf *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 
-  <div class="hb-faq-wrap">
-    <div class="hb-faq-main">
-
-      <!-- 왼쪽 FAQ 카테고리 -->
-      <nav class="hb-faq-side" aria-label="FAQ 카테고리">
-        <span class="hb-faq-side-title">FAQ CATEGORY</span>
-        <a href="#hb-intro">도입 기본</a>
-        <a href="#hb-employment">장애인 고용</a>
-        <a href="#hb-operation">운영 관리</a>
-        <a href="#hb-cost">비용 및 부담금</a>
-        <a href="#hb-process">도입 절차</a>
-      </nav>
-
-      <!-- 오른쪽 FAQ 콘텐츠 -->
-      <div class="hb-faq-content">
-
-        <!-- 01. 도입 기본 -->
-        <section class="hb-faq-section" id="hb-intro">
-          <div class="hb-section-kicker">01. INTRODUCTION</div>
-          <h2>도입 기본</h2>
-
-          <div class="hb-accordion">
-
-            <div class="hb-item is-open">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="true"
-              >
-                <span class="hb-question-text">
-                  히즈빈스 사내카페는 어떤 서비스인가요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  히즈빈스 사내카페는 기업이 장애인 바리스타를 직접 고용하고,
-                  히즈빈스가 카페 구축, 채용, 교육, 운영, HR 케어를 함께
-                  지원하는 사내카페 기반 장애인 고용 솔루션입니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  어떤 기업에 적합한가요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  임직원 복지 공간이 필요하거나 장애인 의무고용률 충족과 ESG
-                  성과를 함께 고민하는 중견기업, 대기업, 공공기관에 적합합니다.
-                  사내 유휴공간을 의미 있는 복지 공간으로 전환하고 싶은
-                  기업에도 잘 맞습니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  일반 사내카페와 어떤 점이 다른가요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  단순한 카페 위탁운영이 아니라 장애인 고용, 직무 설계, 현장
-                  적응, 근무 안정성 관리까지 포함된 통합 솔루션이라는 점이
-                  다릅니다. 기업은 임직원 복지와 장애인 고용 성과를 함께
-                  만들 수 있습니다.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 02. 장애인 고용 -->
-        <section class="hb-faq-section" id="hb-employment">
-          <div class="hb-section-kicker">02. EMPLOYMENT</div>
-          <h2>장애인 고용</h2>
-
-          <div class="hb-accordion">
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  장애인 고용 인정이 가능한가요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  고객사 소속으로 장애인 바리스타를 직접 고용하는 경우, 관련
-                  요건을 충족하면 장애인 고용 인원으로 인정받을 수 있습니다.
-                  기업별 고용 현황과 근로조건에 따라 세부 검토가 필요합니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  장애인 바리스타 채용은 누가 진행하나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  히즈빈스가 후보자 발굴, 직무 적합성 검토, 교육과 현장 적응을
-                  지원합니다. 최종 고용계약은 운영 모델에 따라 고객사와
-                  장애인 근로자가 직접 체결합니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  장애인 바리스타의 근무 유지 관리는 어떻게 하나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  현장 매니저와 장애인 HR 전문 인력이 출퇴근, 업무 수행,
-                  현장 적응과 컨디션 변화를 지속적으로 확인합니다. 필요한 경우
-                  고객사 담당자와 소통하며 근무 환경과 직무를 조정합니다.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 03. 운영 관리 -->
-        <section class="hb-faq-section" id="hb-operation">
-          <div class="hb-section-kicker">03. OPERATION</div>
-          <h2>운영 관리</h2>
-
-          <div class="hb-accordion">
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  현장 매니저가 상주하나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  운영 규모와 고객사의 요청에 따라 현장 매니저의 상주 여부와
-                  근무 시간을 설계할 수 있습니다. 현장 매니저는 카페 운영
-                  품질과 장애인 바리스타의 안정적인 근무를 함께 지원합니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  메뉴 구성은 어떻게 정하나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  기본 커피 메뉴를 중심으로 임직원 수, 예상 이용량, 운영시간과
-                  복지예산을 고려해 구성합니다. 기업의 요청에 따라 시즌 메뉴,
-                  음료, 디저트와 간편식 등을 추가로 협의할 수 있습니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  운영 시간은 회사 상황에 맞게 조정할 수 있나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  가능합니다. 출근 시간대, 점심시간, 오후 이용량 등 임직원의
-                  이용 패턴을 고려해 운영시간과 인력 배치를 설계합니다.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 04. 비용 및 부담금 -->
-        <section class="hb-faq-section" id="hb-cost">
-          <div class="hb-section-kicker">04. COST</div>
-          <h2>비용 및 고용부담금</h2>
-
-          <div class="hb-accordion">
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  초기비용은 어떤 항목으로 구성되나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  초기비용은 공간 컨설팅, 장비와 집기, 운영 설계, 바리스타
-                  교육, 오픈 준비 등의 항목으로 구성됩니다. 기존 공간의 상태와
-                  필요한 설비 범위에 따라 비용이 달라질 수 있습니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  월 운영비에는 무엇이 포함되나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  운영 자문비, 현장 매니저 인건비, 재료비, 장애인 HR 케어 등의
-                  항목으로 구성될 수 있습니다. 정확한 비용은 운영인원,
-                  운영시간과 메뉴에 따라 맞춤 산정됩니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  고용부담금 절감 효과도 확인할 수 있나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  현재 상시근로자 수, 장애인 의무고용 인원, 실제 고용 인원 등을
-                  바탕으로 예상 장애인 고용부담금과 도입 후 기대효과를 검토할
-                  수 있습니다. 정확한 결과는 기업별 자료 확인 후 안내됩니다.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 05. 도입 절차 -->
-        <section class="hb-faq-section" id="hb-process">
-          <div class="hb-section-kicker">05. PROCESS</div>
-          <h2>도입 절차</h2>
-
-          <div class="hb-accordion">
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  사내카페 도입까지 얼마나 걸리나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  공간 상태, 채용 인원과 장비 설치 범위에 따라 달라집니다.
-                  일반적으로 상담, 현장 확인, 제안, 계약, 공간 구축, 채용과
-                  교육, 오픈 준비 순서로 진행됩니다.
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  상담 전에 어떤 자료를 준비하면 좋나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  아래 자료가 준비되어 있으면 더욱 빠른 검토가 가능합니다.
-
-                  <ul>
-                    <li>사업장 임직원 수와 예상 카페 이용 인원</li>
-                    <li>카페 설치 후보 공간 사진 또는 도면</li>
-                    <li>현재 장애인 고용 현황</li>
-                    <li>희망 운영시간과 예산 범위</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="hb-item">
-              <button
-                class="hb-question"
-                type="button"
-                aria-expanded="false"
-              >
-                <span class="hb-question-text">
-                  문의 후에는 어떤 방식으로 안내받게 되나요?
-                </span>
-                <span class="hb-plus" aria-hidden="true">+</span>
-              </button>
-
-              <div class="hb-answer">
-                <div class="hb-answer-inner">
-                  담당자가 기업의 장애인 고용 현황과 카페 공간을 확인한 뒤
-                  적합한 운영 모델을 안내합니다. 이후 필요에 따라 현장 미팅,
-                  제안서, 비용 검토 자료와 기대효과 분석을 제공합니다.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 하단 상담 CTA -->
-        <div class="hb-bottom-cta">
-          <div class="hb-bottom-cta-content">
-            <h2>더 궁금한 내용이 있으신가요?</h2>
-            <p>
-              히즈빈스가 기업 상황에 맞는 사내카페 도입 방식과 장애인 고용
-              운영 구조를 함께 검토해드립니다.
-            </p>
-          </div>
-
-          <!-- 실제 상담 페이지 주소로 변경 -->
-          <a href="/contact">도입 상담하기</a>
-        </div>
-
-      </div>
+  <nav class="hbf-tabs-wrap" aria-label="FAQ 카테고리">
+    <div class="hbf-tabs">
+      <a class="hbf-tab is-active" href="#hbf-intro">도입 기본</a>
+      <a class="hbf-tab" href="#hbf-employment">장애인 고용</a>
+      <a class="hbf-tab" href="#hbf-operation">운영 관리</a>
+      <a class="hbf-tab" href="#hbf-cost">비용·부담금</a>
+      <a class="hbf-tab" href="#hbf-process">도입 절차</a>
     </div>
+  </nav>
+
+  <div class="hbf-wrap hbf-content">
+
+    <!-- 01. 도입 기본 -->
+    <section class="hbf-section" id="hbf-intro">
+      <div class="hbf-section-heading">
+        <span class="hbf-number">01</span>
+        <h2>도입 기본</h2>
+        <p>히즈빈스 사내카페의<br />기본 구조를 안내합니다.</p>
+      </div>
+
+      <div class="hbf-list">
+        <article class="hbf-item is-open">
+          <button class="hbf-question" type="button" aria-expanded="true">
+            <span class="hbf-question-text">
+              히즈빈스 사내카페는 어떤 서비스인가요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              히즈빈스 사내카페는 기업이 장애인 바리스타를 직접 고용하고,
+              히즈빈스가 <strong>공간 구축, 채용, 교육, 운영과 HR 관리</strong>를
+              함께 지원하는 기업 맞춤형 사내카페 솔루션입니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              어떤 기업에 적합한가요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              임직원 복지 공간과 장애인 고용을 함께 고민하는 기업에 적합합니다.
+              사업장 규모, 예상 이용 인원, 공간 조건과 장애인 고용 현황을
+              확인한 뒤 기업별 운영 모델을 설계합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              일반적인 사내카페 위탁운영과 무엇이 다른가요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              음료 제공에 머무르지 않고 장애인 바리스타의 직무 설계와 교육,
+              현장 적응, 근무 유지 관리까지 함께 지원한다는 점이 다릅니다.
+              기업은 임직원 복지와 장애인 고용 성과를 하나의 공간에서
+              함께 만들 수 있습니다.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. 장애인 고용 -->
+    <section class="hbf-section" id="hbf-employment">
+      <div class="hbf-section-heading">
+        <span class="hbf-number">02</span>
+        <h2>장애인 고용</h2>
+        <p>채용부터 안정적인<br />근무 유지까지 함께합니다.</p>
+      </div>
+
+      <div class="hbf-list">
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              장애인 고용 인원으로 인정받을 수 있나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              고객사가 장애인 바리스타를 직접 고용하는 구조를 기준으로
+              검토합니다. 실제 인정 여부와 산정 방식은 근로조건과 관련 법령의
+              요건에 따라 달라질 수 있어 기업별 확인이 필요합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              장애인 바리스타 채용은 누가 진행하나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              히즈빈스가 후보자 발굴, 직무 적합성 검토, 바리스타 교육과
+              현장 적응을 지원합니다. 채용 방식과 일정은 고객사의 채용 절차에
+              맞춰 협의합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              근무 중 어려움이 생기면 어떻게 대응하나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              현장 매니저와 장애인 HR 전문 인력이 근무 상태와 현장 적응을
+              지속적으로 확인합니다. 필요한 경우 고객사 담당자와 함께
+              업무 환경, 소통 방식과 직무 범위를 조정합니다.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. 운영 관리 -->
+    <section class="hbf-section" id="hbf-operation">
+      <div class="hbf-section-heading">
+        <span class="hbf-number">03</span>
+        <h2>운영 관리</h2>
+        <p>메뉴, 인력, 운영시간을<br />사업장에 맞게 설계합니다.</p>
+      </div>
+
+      <div class="hbf-list">
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              현장 매니저가 함께 근무하나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              운영 규모와 고객사 요청에 따라 현장 매니저의 배치 방식과
+              근무시간을 설계합니다. 현장 매니저는 카페 운영 품질과
+              장애인 바리스타의 안정적인 근무를 함께 지원합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              메뉴와 운영시간을 회사에 맞게 조정할 수 있나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              가능합니다. 임직원 수, 출근과 점심 피크시간, 예상 이용량,
+              예산과 선호 메뉴를 반영해 메뉴 구성과 운영시간을 제안합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              카페 공간이 완성되어 있지 않아도 상담할 수 있나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              가능합니다. 후보 공간의 도면이나 사진을 바탕으로 동선,
+              설비, 장비와 좌석 구성을 검토할 수 있습니다. 필요할 경우
+              현장 확인을 거쳐 공간에 맞는 구축 방향을 제안합니다.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. 비용 및 고용부담금 -->
+    <section class="hbf-section" id="hbf-cost">
+      <div class="hbf-section-heading">
+        <span class="hbf-number">04</span>
+        <h2>비용·부담금</h2>
+        <p>구축비와 운영비,<br />기대효과를 함께 검토합니다.</p>
+      </div>
+
+      <div class="hbf-list">
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              초기 구축비는 어떤 항목으로 구성되나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              공간 컨설팅, 장비와 집기, 운영 설계, 교육과 오픈 준비 등의
+              항목으로 구성됩니다. 기존 공간 상태와 필요한 공사 및 장비의
+              범위에 따라 비용이 달라질 수 있습니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              월 운영비에는 어떤 비용이 포함되나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              운영 자문, 현장 관리, 매니저 인건비, 재료와 소모품,
+              장애인 HR 지원 등의 항목이 포함될 수 있습니다.
+              정확한 구성은 운영 인원과 시간, 메뉴에 따라 산정합니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              장애인 고용부담금 기대효과도 확인할 수 있나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              상시근로자 수, 의무고용 인원과 현재 장애인 고용 현황을 바탕으로
+              예상 부담금과 도입 후 기대효과를 검토할 수 있습니다.
+              최종 수치는 기업별 자료와 적용 요건을 확인한 뒤 안내합니다.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. 도입 절차 -->
+    <section class="hbf-section" id="hbf-process">
+      <div class="hbf-section-heading">
+        <span class="hbf-number">05</span>
+        <h2>도입 절차</h2>
+        <p>상담부터 오픈까지<br />단계별로 안내합니다.</p>
+      </div>
+
+      <div class="hbf-list">
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              사내카페 도입은 어떤 순서로 진행되나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              일반적으로 상담, 기업 현황 및 공간 확인, 운영안 제안,
+              계약, 공간 구축, 채용과 교육, 오픈 준비의 순서로 진행됩니다.
+              세부 일정은 공간과 채용 조건에 따라 조정됩니다.
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              상담 전에 어떤 자료를 준비하면 좋나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              아래 자료가 있으면 더욱 빠르게 검토할 수 있습니다.
+              <ul>
+                <li>사업장 임직원 수와 예상 카페 이용 인원</li>
+                <li>카페 후보 공간의 사진 또는 도면</li>
+                <li>현재 장애인 고용 현황</li>
+                <li>희망 운영시간과 예산 범위</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="hbf-item">
+          <button class="hbf-question" type="button" aria-expanded="false">
+            <span class="hbf-question-text">
+              문의 후에는 어떤 자료를 받을 수 있나요?
+            </span>
+            <span class="hbf-icon" aria-hidden="true"></span>
+          </button>
+          <div class="hbf-answer">
+            <div class="hbf-answer-inner">
+              기업 상황을 확인한 뒤 적합한 운영 모델과 검토 방향을 안내합니다.
+              필요에 따라 현장 미팅, 제안서, 비용 산출 자료와 기대효과 분석을
+              순차적으로 제공할 수 있습니다.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 상단 비주얼과 하단 CTA는 Framer 네이티브 섹션으로 별도 제작 -->
   </div>
 
   <script>
     (function () {
-      const script = document.currentScript;
-      const faqRoot = script.closest(".hb-faq");
+      const root = document.currentScript.closest(".hbf");
+      if (!root) return;
 
-      if (!faqRoot) return;
+      const items = root.querySelectorAll(".hbf-item");
+      const tabs = root.querySelectorAll(".hbf-tab");
+      const sections = root.querySelectorAll(".hbf-section");
 
-      const items = faqRoot.querySelectorAll(".hb-item");
-
-      function updateAnswerHeight(item) {
-        const answer = item.querySelector(".hb-answer");
-        const inner = item.querySelector(".hb-answer-inner");
+      function updateHeight(item) {
+        const answer = item.querySelector(".hbf-answer");
+        const inner = item.querySelector(".hbf-answer-inner");
 
         if (!answer || !inner) return;
 
-        if (item.classList.contains("is-open")) {
-          answer.style.maxHeight = inner.scrollHeight + "px";
-        } else {
-          answer.style.maxHeight = "0px";
-        }
+        answer.style.maxHeight = item.classList.contains("is-open")
+          ? inner.scrollHeight + "px"
+          : "0px";
       }
 
       items.forEach(function (item) {
-        const button = item.querySelector(".hb-question");
-
-        updateAnswerHeight(item);
+        const button = item.querySelector(".hbf-question");
+        updateHeight(item);
 
         button.addEventListener("click", function () {
           const wasOpen = item.classList.contains("is-open");
 
-          items.forEach(function (otherItem) {
-            const otherButton =
-              otherItem.querySelector(".hb-question");
-
-            otherItem.classList.remove("is-open");
+          items.forEach(function (other) {
+            other.classList.remove("is-open");
+            const otherButton = other.querySelector(".hbf-question");
 
             if (otherButton) {
-              otherButton.setAttribute(
-                "aria-expanded",
-                "false"
-              );
+              otherButton.setAttribute("aria-expanded", "false");
             }
 
-            updateAnswerHeight(otherItem);
+            updateHeight(other);
           });
 
           if (!wasOpen) {
             item.classList.add("is-open");
             button.setAttribute("aria-expanded", "true");
-            updateAnswerHeight(item);
+            updateHeight(item);
           }
         });
       });
 
-      window.addEventListener("resize", function () {
-        items.forEach(function (item) {
-          updateAnswerHeight(item);
-        });
-      });
-
-      const categoryLinks =
-        faqRoot.querySelectorAll(".hb-faq-side a");
-
-      categoryLinks.forEach(function (link) {
-        link.addEventListener("click", function (event) {
-          const targetId = link.getAttribute("href");
-          const target =
-            faqRoot.querySelector(targetId);
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function (event) {
+          const selector = tab.getAttribute("href");
+          const target = root.querySelector(selector);
 
           if (!target) return;
 
@@ -871,6 +782,43 @@
           });
         });
       });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            const visible = entries
+              .filter(function (entry) {
+                return entry.isIntersecting;
+              })
+              .sort(function (a, b) {
+                return b.intersectionRatio - a.intersectionRatio;
+              })[0];
+
+            if (!visible) return;
+
+            tabs.forEach(function (tab) {
+              tab.classList.toggle(
+                "is-active",
+                tab.getAttribute("href") === "#" + visible.target.id
+              );
+            });
+          },
+          {
+            rootMargin: "-22% 0px -58% 0px",
+            threshold: [0.05, 0.15, 0.3]
+          }
+        );
+
+        sections.forEach(function (section) {
+          observer.observe(section);
+        });
+      }
+
+      window.addEventListener("resize", function () {
+        items.forEach(updateHeight);
+      });
     })();
   </script>
 </section>
+</body>
+</html>
